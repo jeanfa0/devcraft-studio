@@ -1,12 +1,22 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';
+import { CommonModule } from '@angular/common'; // Importante para el *ngIf y async
+import { AuthService } from './services/auth';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
-  protected readonly title = signal('proyecto03');
+export class AppComponent {
+  // Inyectamos los servicios necesarios
+  public authService = inject(AuthService);
+  private router = inject(Router);
+
+  onLogout() {
+    this.authService.logout();
+    this.router.navigate(['/login']); // Redirigir al salir
+  }
 }

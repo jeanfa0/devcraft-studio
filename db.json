@@ -1,0 +1,12 @@
+{
+  "usuarios": [
+    {
+      "id": "b71a",
+      "nombre": "Jean",
+      "apellido": "Avalos",
+      "email": "f@gmail.com",
+      "password": "071020"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

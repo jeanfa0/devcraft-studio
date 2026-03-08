@@ -1,0 +1,261 @@
+/* ============================================
+   APP.CSS — DevCraft Studio
+   Dark Theme Premium Navbar
+   ============================================ */
+
+/* ===== VARIABLES ===== */
+:root {
+  --primary:       #38bdf8;
+  --primary-dark:  #0ea5e9;
+  --primary-glow:  rgba(56, 189, 248, 0.25);
+  --accent:        #7dd3fc;
+  --bg:            #0a1628;
+  --bg-nav:        rgba(8, 18, 36, 0.95);
+  --border-nav:    rgba(56, 189, 248, 0.12);
+  --text:          #f0f6ff;
+  --text-muted:    #8faabe;
+  --text-dim:      #cbd5e1;
+  --red:           #f87171;
+  --font:          'Sora', 'Segoe UI', sans-serif;
+  --font-mono:     'Fira Code', 'Courier New', monospace;
+  --nav-height:    68px;
+}
+
+/* ===== RESET BÁSICO ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+/* ===== WRAPPER GENERAL ===== */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--bg);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3rem;
+  background: var(--bg-nav);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-nav);
+  box-shadow: 0 1px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== BRAND ===== */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity 0.2s;
+}
+
+.nav-brand:hover { opacity: 0.8; }
+
+.nav-brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.05em;
+  box-shadow: 0 0 16px var(--primary-glow);
+}
+
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.nav-brand-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  letter-spacing: -0.02em;
+}
+
+.nav-brand-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ===== LINKS CENTRALES ===== */
+.nav-links {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 0.15rem;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-links a.nav-active {
+  color: var(--primary);
+  background: rgba(56, 189, 248, 0.1);
+  font-weight: 600;
+}
+
+/* ===== ACCIONES DERECHA ===== */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+/* ===== BOTONES NAV ===== */
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 1rem;
+  border-radius: 8px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  font-family: var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+/* Ghost — Iniciar sesión */
+.nav-btn-ghost {
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.nav-btn-ghost:hover {
+  color: var(--primary);
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.nav-btn-ghost.nav-active {
+  color: var(--primary);
+  border-color: rgba(56, 189, 248, 0.4);
+}
+
+/* Primary — Registrarse */
+.nav-btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 3px 14px var(--primary-glow);
+}
+
+.nav-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px var(--primary-glow);
+}
+
+/* Dashboard */
+.nav-btn-dashboard {
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.nav-btn-dashboard:hover,
+.nav-btn-dashboard.nav-active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #fff;
+}
+
+/* Logout */
+.nav-btn-logout {
+  color: var(--red);
+  background: transparent;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+}
+
+.nav-btn-logout:hover {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.5);
+  transform: translateY(-1px);
+}
+
+/* ===== MAIN ===== */
+.app-main {
+  flex: 1;
+  background-color: var(--bg);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 1.5rem;
+  }
+
+  .nav-links {
+    position: static;
+    transform: none;
+    gap: 0;
+  }
+
+  .nav-links a {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-brand-text { display: none; }
+  .nav-links a    { padding: 0.45rem 0.5rem; font-size: 0.8rem; }
+  .nav-btn        { padding: 0.45rem 0.7rem; font-size: 0.8rem; }
+}
+
+.main-content {
+  flex: 1;
+  background-color: var(--bg);
+  padding: 0;
+}

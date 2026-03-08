@@ -1,0 +1,151 @@
+<div class="contact-page">
+
+  <!-- HERO -->
+  <section class="contact-hero">
+    <div class="contact-hero-bg">
+      <div class="grid-lines"></div>
+      <div class="blob blob-1"></div>
+    </div>
+    <div class="contact-hero-content">
+      <span class="section-tag">📬 Hablemos</span>
+      <h1>Contáct<span class="accent">anos</span></h1>
+      <p class="contact-hero-sub">
+        ¿Tienes un proyecto en mente? Cuéntanos tu idea y te respondemos
+        en menos de 24 horas con una propuesta sin compromiso.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <section class="contact-main">
+    <div class="contact-grid">
+
+      <!-- INFO + MAPA -->
+      <div class="contact-left">
+
+        <!-- Información de contacto -->
+        <div class="contact-info-card">
+          <h2>Información de Contacto</h2>
+          <div class="contact-items">
+            <div class="contact-item" *ngFor="let item of contactInfo">
+              <div class="contact-item-icon">{{ item.icon }}</div>
+              <div class="contact-item-body">
+                <strong>{{ item.label }}</strong>
+                <p>{{ item.value }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa de Google Maps -->
+        <div class="map-card">
+          <div class="map-header">
+            <span class="map-title">📍 Nuestra Ubicación</span>
+            <span class="map-sub">Lima, Perú</span>
+          </div>
+          <div class="map-wrapper">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.4997!2d-77.0428!3d-12.0464!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8b5d35662b1%3A0x7fb3e77f2ac4e3fc!2sLima%2C%20Per%C3%BA!5e0!3m2!1ses!2spe!4v1700000000000"
+              width="100%"
+              height="260"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Ubicación DevCraft Studio - Lima, Perú">
+            </iframe>
+          </div>
+          <a
+            href="https://maps.google.com/?q=Lima,Peru"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-link">
+            Ver en Google Maps →
+          </a>
+        </div>
+
+      </div>
+
+      <!-- FORMULARIO -->
+      <div class="contact-right">
+        <div class="form-card">
+          <h2>Envíanos un Mensaje</h2>
+          <p class="form-desc">Completa el formulario y te contactamos a la brevedad.</p>
+
+          <form (ngSubmit)="onSubmit()" #contactForm="ngForm">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nombre *</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  [(ngModel)]="formData.name"
+                  required
+                  placeholder="Tu nombre completo"
+                  class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  [(ngModel)]="formData.email"
+                  required
+                  placeholder="tu@email.com"
+                  class="form-control">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Asunto</label>
+              <select id="subject" name="subject" [(ngModel)]="formData.subject" class="form-control">
+                <option value="">Selecciona un asunto...</option>
+                <option value="cotizacion">💰 Cotización de proyecto</option>
+                <option value="consulta">❓ Consulta general</option>
+                <option value="soporte">🔧 Soporte técnico</option>
+                <option value="colaboracion">🤝 Colaboración</option>
+                <option value="otro">📝 Otro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Mensaje *</label>
+              <textarea
+                id="message"
+                name="message"
+                [(ngModel)]="formData.message"
+                required
+                rows="5"
+                placeholder="Cuéntanos sobre tu proyecto o consulta..."
+                class="form-control">
+              </textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-submit"
+              [disabled]="!contactForm.form.valid || sending">
+              <span *ngIf="!sending">Enviar Mensaje ✉️</span>
+              <span *ngIf="sending">Enviando...</span>
+            </button>
+
+          </form>
+
+          <div *ngIf="messageSent" class="success-message">
+            ✅ ¡Mensaje enviado correctamente! Te responderemos en menos de 24 horas.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BACK -->
+  <div class="back-home">
+    <a routerLink="/home" class="btn btn-back">← Volver al Inicio</a>
+  </div>
+
+</div>

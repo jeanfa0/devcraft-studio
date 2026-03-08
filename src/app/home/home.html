@@ -1,0 +1,152 @@
+<div class="home-page">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="grid-lines"></div>
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+    <div class="hero-content">
+      <div class="badge">🚀 Próximamente disponible</div>
+      <h1 class="hero-title">
+        Transforma tu idea<br>
+        <span class="accent">en una app real.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Desarrollo de aplicaciones web y móviles a medida para emprendedores,
+        pymes y startups que quieren crecer en el mundo digital.
+      </p>
+      <div class="hero-buttons">
+        <a routerLink="/contact" class="btn btn-primary">
+          <span>Hablemos</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a routerLink="/about" class="btn btn-ghost">Ver más →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Código limpio</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">Agile</span><span class="stat-label">Metodología</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Soporte post-lanzamiento</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-card">
+        <div class="code-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="code-filename">app.component.ts</span>
+        </div>
+        <pre class="code-body"><code><span class="kw">@Component</span>(&#123;
+  selector: <span class="str">'app-root'</span>,
+  template: <span class="str">`
+    &lt;h1&gt;Tu negocio online
+      está aquí 🚀&lt;/h1&gt;
+  `</span>
+&#125;)
+<span class="kw">export class</span> <span class="cls">AppComponent</span> &#123;
+  nombre = <span class="str">'Tu Empresa'</span>;
+  <span class="fn">async</span> <span class="fn">lanzar</span>() &#123;
+    <span class="kw">return await</span> exito();
+  &#125;
+&#125;</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <div class="section-header">
+      <p class="section-tag">¿Qué ofrezco?</p>
+      <h2>Servicios de desarrollo</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Aplicaciones Web</h3>
+        <p>Desarrollo con Angular, React o Vue. SPAs, dashboards y sistemas a medida con diseño moderno y responsivo.
+        </p>
+        <div class="service-tags"><span>Angular</span><span>React</span><span>Node.js</span></div>
+      </div>
+      <div class="service-card featured">
+        <div class="featured-badge">⭐ Popular</div>
+        <div class="service-icon">📱</div>
+        <h3>Apps Móviles</h3>
+        <p>Aplicaciones híbridas con Ionic o React Native que funcionan en iOS y Android desde una sola base de código.
+        </p>
+        <div class="service-tags"><span>Ionic</span><span>React Native</span><span>Firebase</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛒</div>
+        <h3>E-commerce & Tiendas</h3>
+        <p>Tiendas online completas con pasarela de pagos, gestión de inventario y panel de administración.</p>
+        <div class="service-tags"><span>WooCommerce</span><span>Stripe</span><span>APIs</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>APIs & Backend</h3>
+        <p>Diseño e implementación de APIs REST y bases de datos para conectar tu frontend con lógica de negocio
+          robusta.</p>
+        <div class="service-tags"><span>REST API</span><span>MySQL</span><span>MongoDB</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="process">
+    <div class="section-header">
+      <p class="section-tag">¿Cómo trabajo?</p>
+      <h2>Proceso simple y transparente</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>Consulta gratuita</h4>
+          <p>Me cuentas tu idea o problema. Analizamos juntos la mejor solución técnica y el presupuesto.</p>
+        </div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>Diseño & Planificación</h4>
+          <p>Prototipo visual y hoja de ruta del proyecto con entregables claros y fechas definidas.</p>
+        </div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>Desarrollo iterativo</h4>
+          <p>Sprints semanales con demos. Tú ves el avance en tiempo real y puedes dar feedback constante.</p>
+        </div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h4>Lanzamiento & Soporte</h4>
+          <p>Deploy en producción, capacitación y soporte técnico continuo para que tu app siempre funcione.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>¿Tienes una idea en mente?</h2>
+      <p>Cuéntame tu proyecto y te doy una cotización sin compromiso. <br>Primer sprint totalmente gratis.</p>
+      <div class="cta-buttons">
+        <a routerLink="/contact" class="btn btn-primary">Cotizar mi proyecto</a>
+        <a routerLink="/about" class="btn btn-outline">Conocer más sobre mí</a>
+      </div>
+    </div>
+  </section>
+
+</div>

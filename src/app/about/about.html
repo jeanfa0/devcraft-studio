@@ -1,0 +1,100 @@
+<div class="about-page">
+
+  <!-- HERO -->
+  <section class="about-hero">
+    <div class="about-hero-bg">
+      <div class="grid-lines"></div>
+      <div class="blob blob-1"></div>
+    </div>
+    <div class="about-hero-content">
+      <span class="section-tag">👤 Quiénes somos</span>
+      <h1>DevCraft <span class="accent">Studio</span></h1>
+      <p class="about-hero-sub">
+        Somos un estudio de desarrollo web especializado en crear aplicaciones modernas,
+        rápidas y escalables. Transformamos ideas en productos digitales que generan impacto real.
+      </p>
+    </div>
+  </section>
+
+  <!-- MISIÓN Y VISIÓN -->
+  <section class="mv-section">
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="mv-icon">🎯</div>
+        <h3>Misión</h3>
+        <p>
+          Desarrollar soluciones digitales de alta calidad que impulsen el crecimiento
+          de emprendedores y empresas, utilizando tecnologías modernas como Angular,
+          React y Node.js, con un enfoque en experiencia de usuario, rendimiento y escalabilidad.
+        </p>
+      </div>
+      <div class="mv-card featured">
+        <div class="mv-icon">🚀</div>
+        <h3>Visión</h3>
+        <p>
+          Ser el estudio de desarrollo web de referencia para startups y pymes en
+          Latinoamérica, reconocidos por la calidad de nuestro código, la rapidez
+          de entrega y el impacto real que generamos en los negocios de nuestros clientes.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="values-section">
+    <div class="section-header">
+      <span class="section-tag">Lo que nos define</span>
+      <h2>Nuestros Valores</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card" *ngFor="let v of values">
+        <span class="value-icon">{{ v.icon }}</span>
+        <h4>{{ v.title }}</h4>
+        <p>{{ v.desc }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="team-section">
+    <div class="section-header">
+      <span class="section-tag">Las personas detrás</span>
+      <h2>Nuestro Equipo</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card" *ngFor="let member of team">
+        <div class="team-avatar">{{ member.initials }}</div>
+        <h3>{{ member.name }}</h3>
+        <span class="team-role">{{ member.role }}</span>
+        <p>{{ member.bio }}</p>
+        <div class="team-skills">
+          <span *ngFor="let skill of member.skills">{{ skill }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECNOLOGÍAS -->
+  <section class="tech-section">
+    <div class="section-header">
+      <span class="section-tag">Nuestro stack</span>
+      <h2>Tecnologías que usamos</h2>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-badge" *ngFor="let tech of technologies">
+        <span class="tech-icon">{{ tech.icon }}</span>
+        <span class="tech-name">{{ tech.name }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="about-cta">
+    <div class="about-cta-inner">
+      <h2>¿Interesado en trabajar con nosotros?</h2>
+      <p>No dudes en contactarnos para más información sobre tu proyecto.</p>
+      <a routerLink="/contact" class="btn btn-primary">Contactar Ahora →</a>
+    </div>
+  </section>
+
+</div>

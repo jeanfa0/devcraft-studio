@@ -1,0 +1,261 @@
+<div class="dash-wrapper">
+
+  <!-- ═══════════ SIDEBAR ═══════════ -->
+  <aside class="sidebar" [class.collapsed]="sidebarCollapsed">
+
+    <!-- Brand -->
+    <div class="sb-brand">
+      <div class="sb-logo">DC</div>
+      <span class="sb-title" *ngIf="!sidebarCollapsed">DevCraft</span>
+    </div>
+
+    <!-- Nav -->
+    <nav class="sb-nav">
+      <p class="sb-label" *ngIf="!sidebarCollapsed">MENÚ</p>
+
+      <button class="sb-item" [class.active]="activeTab==='overview'" (click)="activeTab='overview'">
+        <span class="sb-ico">🏠</span>
+        <span class="sb-txt" *ngIf="!sidebarCollapsed">Resumen</span>
+      </button>
+      <button class="sb-item" [class.active]="activeTab==='profile'" (click)="activeTab='profile'">
+        <span class="sb-ico">👤</span>
+        <span class="sb-txt" *ngIf="!sidebarCollapsed">Mi Perfil</span>
+      </button>
+      <button class="sb-item" [class.active]="activeTab==='projects'" (click)="activeTab='projects'">
+        <span class="sb-ico">📁</span>
+        <span class="sb-txt" *ngIf="!sidebarCollapsed">Proyectos</span>
+      </button>
+      <button class="sb-item" [class.active]="activeTab==='activity'" (click)="activeTab='activity'">
+        <span class="sb-ico">⚡</span>
+        <span class="sb-txt" *ngIf="!sidebarCollapsed">Actividad</span>
+      </button>
+
+      <p class="sb-label" *ngIf="!sidebarCollapsed">CUENTA</p>
+
+      <a class="sb-item" href="/home">
+        <span class="sb-ico">🌐</span>
+        <span class="sb-txt" *ngIf="!sidebarCollapsed">Ir al sitio</span>
+      </a>
+    </nav>
+
+    <!-- Toggle -->
+    <button class="sb-toggle" (click)="sidebarCollapsed=!sidebarCollapsed">
+      {{ sidebarCollapsed ? '▶' : '◀' }}
+    </button>
+
+    <!-- Footer -->
+    <div class="sb-footer" *ngIf="!sidebarCollapsed">
+      <div class="sb-user">
+        <div class="ava ava-sm">{{ getInitials() }}</div>
+        <div class="sb-user-info">
+          <span class="sb-user-name">{{ usuario?.nombre }} {{ usuario?.apellido }}</span>
+          <span class="sb-user-role">{{ usuario?.rol || 'Usuario' }}</span>
+        </div>
+      </div>
+      <button class="sb-logout" (click)="logout()">🚪 Cerrar sesión</button>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════ MAIN ═══════════ -->
+  <div class="dash-main" [style.marginLeft]="sidebarCollapsed ? '70px' : '250px'">
+
+    <!-- Topbar -->
+    <header class="dash-top">
+      <div class="dash-top-left">
+        <span class="dash-top-title">
+          {{ activeTab === 'overview' ? '🏠 Resumen' :
+             activeTab === 'profile'  ? '👤 Mi Perfil' :
+             activeTab === 'projects' ? '📁 Proyectos' : '⚡ Actividad' }}
+        </span>
+        <span class="dash-top-date">📅 {{ today | date:'dd MMM yyyy' }}</span>
+      </div>
+      <div class="dash-top-right">
+        <div class="ava ava-sm">{{ getInitials() }}</div>
+        <span class="dash-top-name">{{ usuario?.nombre }}</span>
+      </div>
+    </header>
+
+    <!-- ─── TAB: RESUMEN ─── -->
+    <div class="dash-body" *ngIf="activeTab==='overview'">
+
+      <!-- Welcome -->
+      <div class="welcome">
+        <div class="welcome-info">
+          <div class="ava ava-lg">{{ getInitials() }}</div>
+          <div>
+            <h2>¡Hola, <span class="hi">{{ usuario?.nombre }}</span>! 👋</h2>
+            <p>Tienes <strong>3 proyectos activos</strong> y <strong>2 tareas pendientes</strong> hoy.</p>
+          </div>
+        </div>
+        <button class="btn-primary" (click)="activeTab='projects'">+ Nuevo proyecto</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card" *ngFor="let s of stats">
+          <div class="stat-ico" [class]="s.color">{{ s.icon }}</div>
+          <div class="stat-body">
+            <span class="stat-val">{{ s.value }}</span>
+            <span class="stat-lbl">{{ s.name }}</span>
+          </div>
+          <span class="stat-trend" [class.up]="s.up" [class.dn]="!s.up">
+            {{ s.up ? '↑' : '↓' }} {{ s.trend }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Grid 2 cols -->
+      <div class="two-col">
+
+        <!-- Proyectos recientes -->
+        <div class="card">
+          <div class="card-head">
+            <span>🗂️ Proyectos Recientes</span>
+            <button class="link-btn" (click)="activeTab='projects'">Ver todos →</button>
+          </div>
+          <div class="proj-list">
+            <div class="proj-row" *ngFor="let p of proyectos.slice(0,3)">
+              <div class="proj-icon" [style.background]="p.color">{{ p.icon }}</div>
+              <div class="proj-info">
+                <span class="proj-name">{{ p.name }}</span>
+                <span class="proj-tech">{{ p.tech }}</span>
+              </div>
+              <div class="proj-right">
+                <span class="proj-badge" [class]="p.status">{{ p.statusLabel }}</span>
+                <div class="prog-row">
+                  <div class="prog-bar"><div class="prog-fill" [style.width]="p.progress+'%'"></div></div>
+                  <span class="prog-pct">{{ p.progress }}%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actividad -->
+        <div class="card">
+          <div class="card-head">
+            <span>⚡ Actividad Reciente</span>
+            <span class="badge-num">{{ actividades.length }}</span>
+          </div>
+          <ul class="act-list">
+            <li class="act-item" *ngFor="let a of actividades.slice(0,5)">
+              <div class="act-ico" [class]="a.tipo">{{ a.icon }}</div>
+              <div class="act-info">
+                <span class="act-desc">{{ a.descripcion }}</span>
+                <span class="act-time">{{ a.tiempo }}</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Skills -->
+      <div class="card">
+        <div class="card-head">
+          <span>🛠️ Stack Tecnológico</span>
+          <span class="badge-green">Tu perfil</span>
+        </div>
+        <div class="skills-grid">
+          <div class="skill" *ngFor="let sk of skills">
+            <div class="skill-head">
+              <span>{{ sk.icon }} {{ sk.name }}</span>
+              <span class="skill-pct">{{ sk.level }}%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" [style.width]="sk.level+'%'" [style.background]="sk.color"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─── TAB: PERFIL ─── -->
+    <div class="dash-body" *ngIf="activeTab==='profile'">
+
+      <div class="card profile-hero-card">
+        <div class="profile-hero">
+          <div class="ava ava-xl">{{ getInitials() }}</div>
+          <div class="profile-hero-text">
+            <h2>{{ usuario?.nombre }} {{ usuario?.apellido }}</h2>
+            <span class="role-tag">{{ usuario?.rol || 'Usuario' }}</span>
+            <p>Desarrollador web apasionado por crear soluciones digitales modernas con Angular y tecnologías web de última generación.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><span>📋 Datos Personales</span><button class="btn-edit">✏️ Editar</button></div>
+          <div class="fields">
+            <div class="field"><span class="field-lbl">Nombre</span><span class="field-val">{{ usuario?.nombre }}</span></div>
+            <div class="field"><span class="field-lbl">Apellido</span><span class="field-val">{{ usuario?.apellido }}</span></div>
+            <div class="field"><span class="field-lbl">Email</span><span class="field-val">{{ usuario?.email }}</span></div>
+            <div class="field"><span class="field-lbl">Rol</span><span class="field-val"><span class="role-tag">{{ usuario?.rol || 'Usuario' }}</span></span></div>
+            <div class="field"><span class="field-lbl">Miembro desde</span><span class="field-val">{{ usuario?.createdAt | date:'dd/MM/yyyy' }}</span></div>
+            <div class="field"><span class="field-lbl">Estado</span><span class="field-val status-ok">● Activo</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span>🛠️ Tecnologías</span></div>
+          <div class="skills-grid">
+            <div class="skill" *ngFor="let sk of skills">
+              <div class="skill-head">
+                <span>{{ sk.icon }} {{ sk.name }}</span>
+                <span class="skill-pct">{{ sk.level }}%</span>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-fill" [style.width]="sk.level+'%'" [style.background]="sk.color"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ─── TAB: PROYECTOS ─── -->
+    <div class="dash-body" *ngIf="activeTab==='projects'">
+      <div class="proj-grid">
+        <div class="card proj-card" *ngFor="let p of proyectos">
+          <div class="proj-card-top">
+            <div class="proj-icon" [style.background]="p.color">{{ p.icon }}</div>
+            <span class="proj-badge" [class]="p.status">{{ p.statusLabel }}</span>
+          </div>
+          <h4 class="proj-card-name">{{ p.name }}</h4>
+          <p class="proj-card-desc">{{ p.desc }}</p>
+          <div class="proj-tags">
+            <span *ngFor="let t of p.techList">{{ t }}</span>
+          </div>
+          <div class="proj-card-foot">
+            <div class="prog-bar"><div class="prog-fill" [style.width]="p.progress+'%'"></div></div>
+            <span class="prog-pct">{{ p.progress }}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── TAB: ACTIVIDAD ─── -->
+    <div class="dash-body" *ngIf="activeTab==='activity'">
+      <div class="card">
+        <div class="card-head">
+          <span>⚡ Historial de Actividad</span>
+          <span class="badge-num">{{ actividades.length }}</span>
+        </div>
+        <ul class="act-list act-list-full">
+          <li class="act-item" *ngFor="let a of actividades">
+            <div class="act-ico" [class]="a.tipo">{{ a.icon }}</div>
+            <div class="act-info">
+              <span class="act-desc">{{ a.descripcion }}</span>
+              <span class="act-time">{{ a.tiempo }}</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>

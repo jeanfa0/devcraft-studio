@@ -1,1 +1,61 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  background-color: #0a1628;
+  color: #f0f6ff; /* ← color base blanco para todo */
+}
+
+.main-content {
+  padding: 2rem;
+  min-height: calc(100vh - 80px);
+  background-color: #0a1628;
+  color: #f0f6ff; /* ← por si acaso */
+}
+.navbar {
+  background: linear-gradient(135deg, #0a1628, #112240);
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navbar-brand h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #f0f6ff;
+  letter-spacing: -0.02em;
+}
+
+.brand-icon {
+  font-size: 1.4rem;
+}
+
+.nav-menu a {
+  color: #a0b4cc;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.nav-menu a:hover {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+.nav-menu a.active {
+  background-color: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  font-weight: 700;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
